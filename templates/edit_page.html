@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Expense</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Poppins', sans-serif; }
+        .edit-container {max-width: 500px; margin: 50px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);}
+    </style>
+</head>
+<body>
+    <div class="edit-container">
+        <h3 class="fw-bold mb-4 text-primary">Update Expense</h3>
+        
+        <form action="/edit/{{ e.expense_id }}" method="POST">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Date</label>
+            <input type="date" name="date" class="form-control" value="{{ e.date }}" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Category</label>
+            <input type="text" name="category" class="form-control" value="{{ e.category }}" required>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Amount (₹)</label>
+            <input type="number" name="amount" class="form-control" value="{{ e.amount }}" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Merchant / Place</label>
+            <input type="text" name="merchant_name" class="form-control" value="{{ e.merchant_name }}" required>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Location</label>
+            <input type="text" name="location" class="form-control" value="{{ e.location }}">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Payment Mode</label>
+            <input type="text" name="payment_mode" class="form-control" value="{{ e.payment_mode }}">
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <label class="form-label fw-bold">Description / Notes</label>
+        <textarea name="description" class="form-control" rows="3">{{ e.description }}</textarea>
+    </div>
+
+    <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-success fw-bold">Update Everything</button>
+        <a href="/" class="btn btn-light">Back to Dashboard</a>
+    </div>
+</form>
+    </div>
+</body>
+</html>
